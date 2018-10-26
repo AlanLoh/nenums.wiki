@@ -27,18 +27,13 @@ requires:  Pyrap
 ***
 **utils/ms.py**
 
-* antTable(msname,miniarrays)    Create an ANTENNA table for a Measurement Set
-
-Parameters
-----------
+### antTable(msname,miniarrays)    Create an ANTENNA table for a Measurement Set
 - **msname** : str Name of the Measurement Set
 - **miniarrays** : np.ndarray Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
 
 ### emptyMS(msname, start, dt, bwidth, xstsbbands)     
 Create an empty *Measurement Set* designed for NenuFAR XST observations. This function calls an external program `makems` which is a LOFAR soft.
 
-Parameters
-----------
 - **msname** : str  Name of the Measurement Set
 - **start** : (str, Time)  Beginning of the observation. XST cross-correlations are computed at the local zenith. It helps initializing the tracked RA / Dec.
 - **dt** : _float_ Time step of the XST observation, in seconds
@@ -46,80 +41,56 @@ Parameters
 - **sbpertime** : _int_ Number of sub-bands per unit of time
 **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
-* addInfos(msname, xstheader)
-----------
+### addInfos(msname, xstheader)
 Add observation standard information to the Measurement Set. These infos are retrieved from the XST header.
-
-Parameters
 
 - **msname** : _str_ Name of the Measurement Set
 - **xstheader** : _fits.header_ XST file header (ext: 0)
 
-* addFreq(msname, xstsbbands)
+### addFreq(msname, xstsbbands)
 Fill the frequency / spectral windows columns of the MS
 
-Parameters
-----------
 - **msname** : _str_ Name of the Measurement Set
 - **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
-* addTime(msname, xsttime): 
+### addTime(msname, xsttime): 
 Fill the TIME column of the MS based on XST times (in Julian Days)
 
-Parameters
-----------
 - **msname** : _str_ Name of the Measurement Set
 - **xsttime** : _np.ndarray_ Time array from a XST file (in JD)
 
-* addDescId(msname, xstsbbands):
+### addDescId(msname, xstsbbands):
 Fill the Data Description ID column of the MS based on XST subbands info 
 
-Parameters
-----------
 - **msname** : _str_ Name of the Measurement Set
 - **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
-* addData(msname, builtma, xstdata):
+### addData(msname, builtma, xstdata):
 Fill the DATA column of the MS based on XST cross-correlations
 
-Parameters
-----------
 - **msname** : _str_ Name of the Measurement Set
 - **builtma** : _np.ndarray_ Mini-Arrays on the field, from the XST file (ext: 1, key: 'noMR')
 - **xstdata** : _np.ndarray_ Cross-correlations from the XST file (ext: 7, key: 'data')
 
-* zenithUVW(msname):
+### zenithUVW(msname):
 Re-compute the UVW table of the Measurement Set. `emptyMS()` automatically creates a UVW table as if initial RA Dec (zenith at start) was tracked. However, XST are cross-correlations fixed at the local zenith. Therefore, the correct UVW table must be copied from the first time step.
 
-Parameters
-----------
 - **msname** : _str_ Name of the Measurement Set
 
-* rephaseData(msname, xsttime, ra_center, dec_center):
+### rephaseData(msname, xsttime, ra_center, dec_center):
 XST Cross-Correlations are phased at the local zenith. UVW are supposed to also be computed at the local zenith (`zenithUVW()`).bIn order to produce a tracking observation, this function recompute UVWband re-phase the visibilities towards a new phase center (`ra_center`, `dec_center`)
 
-Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **xsttime** : np.ndarray
-            Time array from a XST file (in JD)
-        - **ra_center** : float
-            Right-Ascension of the tracked target (in radians)
-        - **dec_center** : float
-            Declination of the tracked target (in radians)
+- **msname** : str Name of the Measurement Set
+- **xsttime** : np.ndarray Time array from a XST file (in JD)
+- **ra_center** : float Right-Ascension of the tracked target (in radians)
+- **dec_center** : float Declination of the tracked target (in radians)
 
-* addPointing(msname, ra_center, dec_center):
+### addPointing(msname, ra_center, dec_center):
 Add pointing informations to the MS
 
-Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **ra_center** : float
-            Right-Ascension of the tracked target (in radians)
-        - **dec_center** : float
-            Declination of the tracked target (in radians)
+- **msname** : str Name of the Measurement Set
+- **ra_center** : floatnRight-Ascension of the tracked target (in radians)
+- **dec_center** : float Declination of the tracked target (in radians)
 
 * cleanDir(msname):
 Remove unused sub-items created during the MS construction process
