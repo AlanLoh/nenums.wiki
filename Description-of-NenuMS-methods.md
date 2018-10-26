@@ -47,7 +47,7 @@ Performs the creation and filling of a Measurement Set.
 ***
 ## Astrometry utility functions
 File: utils/astro.py    
-utility functions for astrometry and positionning.
+Utility functions for astrometry and positionning.
 #### nancay()   
 Create the astropy coordinates object corresponding to the Nançay station.
 
@@ -68,7 +68,9 @@ Returns
 ## ANTENNA Table creation
 File: Utils/makeant.py
 Program used to produce the ANTENNA table in the Measurement Set data format.
+
 depends on:  locationsSB2.dat   which contains antenna position of radiotelescope in ETRS X,Y,Z coordinates
+
 requires:  Pyrap
 
 
