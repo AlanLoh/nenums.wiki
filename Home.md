@@ -1,1 +1,1 @@
-Welcome to the nenums wiki!
+[[Methods]]
