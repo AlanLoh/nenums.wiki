@@ -1,3 +1,3 @@
-[[Spirit of the package]]
+[[Organisation of the package]]
 
 [[Description of NenuMS methods]]
