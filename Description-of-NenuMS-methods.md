@@ -3,21 +3,26 @@ Here is a list of the main methods used in the package. They are sorted by Class
 
 ***
 XST.py
-XST Class:
-* _isXST():   Checks that self.xstfile is a proper XST observation
-* _readXST():  Read XST fits file and fill the class attributes (headers, list of mini-arrays, frequencies, times and data)
+
+XST Class :
+### _isXST():   Checks that self.xstfile is a proper XST observation
+### _readXST():  Read XST fits file and fill the class attributes (headers, list of mini-arrays, frequencies, times and data)
 
 ***
 MS.py
+
 MS Class:
-* createMS():   Performs the creation and filling of a Measurement Set.
+### createMS():   Performs the creation and filling of a Measurement Set.
 
 ***
-##utils/astro.py    # utility function for astrometry and positionning.
+##utils/astro.py    
+utility functions for astrometry and positionning.
 ### nancay()   
-Create the astropy coordinates object corresponding to the Nançay station
-### lightSpeed()   
+Create the astropy coordinates object corresponding to the Nançay station.
+
+### lightSpeed()
 Return the light speed
+
 ### altaz2radec(az,alt,t)    
 Compute the (RA,DEC) coordinates from an (azimuth, elevation) at a specific time.
 
@@ -30,13 +35,15 @@ returns
 - **dec** : _float_ Declination in radians
 
 ***
-##Utils/makeant.py**   # To produce the ANTENNA table in the Measurement Set data format.
+##Utils/makeant.py
+To produce the ANTENNA table in the Measurement Set data format.
 depends on:  locationsSB2.dat   which contains antenna position of radiotelescope in ETRS X,Y,Z coordinates
 requires:  Pyrap
 
 
 ***
 ##utils/ms.py
+Contains all requires methods to process a MS.
 
 ### antTable(msname,miniarrays)
 Create an ANTENNA table for a Measurement Set
