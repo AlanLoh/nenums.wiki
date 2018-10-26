@@ -34,7 +34,7 @@ Parameters
 - **msname** : str Name of the Measurement Set
 - **miniarrays** : np.ndarray Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
 
-## emptyMS(msname, start, dt, bwidth, xstsbbands)     
+### emptyMS(msname, start, dt, bwidth, xstsbbands)     
 Create an empty *Measurement Set* designed for NenuFAR XST observations. This function calls an external program `makems` which is a LOFAR soft.
 
 Parameters
