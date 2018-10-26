@@ -67,6 +67,7 @@ Returns
 ***
 ## ANTENNA Table creation
 File: Utils/makeant.py
+
 Program used to produce the ANTENNA table in the Measurement Set data format.
 
 depends on:  locationsSB2.dat   which contains antenna position of radiotelescope in ETRS X,Y,Z coordinates
