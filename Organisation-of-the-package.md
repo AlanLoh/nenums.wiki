@@ -9,3 +9,6 @@ The package requires external dependencies associated with the NRAO Measurement 
 
 The steps of the conversion is as followed:
 
+<p align="center"> 
+<img src="https://github.com/AlanLoh/nenums/blob/master/ConversionMS.jpg">
+</p>
