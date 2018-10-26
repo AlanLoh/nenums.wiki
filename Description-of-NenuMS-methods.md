@@ -1,4 +1,5 @@
 Here is a list of the main methods used in the package:
+[TOC]
 
 ***
 ## XST Class
