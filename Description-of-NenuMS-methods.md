@@ -182,6 +182,6 @@ Check that all required Mini-Arrays are in the location file
 Check that the sum of all auto-correlations imag( XY ) + imag( YX ) is 0. This method is completely independent from the way data are stored in the MS.
 
 ***
-##Progress Bar
+## Progress Bar
 File: utils/progressbar.py
 Display an eye-candy progress bar during the conversion.
