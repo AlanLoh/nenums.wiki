@@ -26,88 +26,73 @@ requires:  Pyrap
 
 ***
 **utils/ms.py**
+
 * antTable(msname,miniarrays)    Create an ANTENNA table for a Measurement Set
-        - **msname** : str Name of the Measurement Set
-        - **miniarrays** : np.ndarray
-            Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
+
+Parameters
+----------
+- **msname** : str Name of the Measurement Set
+- **miniarrays** : np.ndarray Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
 
 * emptyMS(msname, start, dt, bwidth, xstsbbands)     
 Create an empty *Measurement Set* designed for NenuFAR XST observations. This function calls an external program `makems` which is a LOFAR soft.
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **start** : (str, Time)
-            Beginning of the observation. XST cross-correlations are computed at the local zenith.
-            It helps initializing the tracked RA / Dec.
-        - **dt** : float
-            Time step of the XST observation, in seconds
-        - **bwidth** : float
-            Spectral bandwidth in Hz
-        - **sbpertime** : int
-            Number of sub-bands per unit of time
-        - **xstsbbands** : np.ndarray
-            Sub-bands of a XST file (ext: 7, key: 'xstsubband')
+----------
+- **msname** : str  Name of the Measurement Set
+- **start** : (str, Time)  Beginning of the observation. XST cross-correlations are computed at the local zenith. It helps initializing the tracked RA / Dec.
+- **dt** : _float_ Time step of the XST observation, in seconds
+- **bwidth** : _float_ Spectral bandwidth in Hz
+- **sbpertime** : _int_ Number of sub-bands per unit of time
+**xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
 * addInfos(msname, xstheader)
 Add observation standard information to the Measurement Set. These infos are retrieved from the XST header.
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **xstheader** : fits.header
-            XST file header (ext: 0)
+----------
+- **msname** : _str_ Name of the Measurement Set
+- **xstheader** : _fits.header_ XST file header (ext: 0)
 
 * addFreq(msname, xstsbbands)
 Fill the frequency / spectral windows columns of the MS
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **xstsbbands** : np.ndarray
-            Sub-bands of a XST file (ext: 7, key: 'xstsubband')
-* addTime(msname, xsttime):
+----------
+- **msname** : _str_ Name of the Measurement Set
+- **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
+
+* addTime(msname, xsttime): 
 Fill the TIME column of the MS based on XST times (in Julian Days)
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **xsttime** : np.ndarray
-            Time array from a XST file (in JD)
+----------
+- **msname** : _str_ Name of the Measurement Set
+- **xsttime** : _np.ndarray_ Time array from a XST file (in JD)
+
 * addDescId(msname, xstsbbands):
 Fill the Data Description ID column of the MS based on XST subbands info 
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **xstsbbands** : np.ndarray
-
-            Sub-bands of a XST file (ext: 7, key: 'xstsubband')
+----------
+- **msname** : _str_ Name of the Measurement Set
+- **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
 * addData(msname, builtma, xstdata):
 Fill the DATA column of the MS based on XST cross-correlations
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **builtma** : np.ndarray
-            Mini-Arrays on the field, from the XST file (ext: 1, key: 'noMR')
-        - **xstdata** : np.ndarray
-            Cross-correlations from the XST file (ext: 7, key: 'data')
+----------
+- **msname** : _str_ Name of the Measurement Set
+- **builtma** : _np.ndarray_ Mini-Arrays on the field, from the XST file (ext: 1, key: 'noMR')
+- **xstdata** : _np.ndarray_ Cross-correlations from the XST file (ext: 7, key: 'data')
 
 * zenithUVW(msname):
 Re-compute the UVW table of the Measurement Set. `emptyMS()` automatically creates a UVW table as if initial RA Dec (zenith at start) was tracked. However, XST are cross-correlations fixed at the local zenith. Therefore, the correct UVW table must be copied from the first time step.
 
 Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
+----------
+- **msname** : _str_ Name of the Measurement Set
 
 * rephaseData(msname, xsttime, ra_center, dec_center):
 XST Cross-Correlations are phased at the local zenith. UVW are supposed to also be computed at the local zenith (`zenithUVW()`).bIn order to produce a tracking observation, this function recompute UVWband re-phase the visibilities towards a new phase center (`ra_center`, `dec_center`)
