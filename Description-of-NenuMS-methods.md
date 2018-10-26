@@ -13,29 +13,42 @@ MS Class:
 * createMS():   Performs the creation and filling of a Measurement Set.
 
 ***
-utils/astro.py    # utility function for astrometry and positionning.
-* nancay()   Create the astropy coordinates object corresponding to the Nançay station
-* lightSpeed()   Return the light speed
-* altaz2radec(az,alt,t)    Compute the (RA,DEC) coordinates from an (azimuth, elevation) at a specific time.
+##utils/astro.py    # utility function for astrometry and positionning.
+### nancay()   
+Create the astropy coordinates object corresponding to the Nançay station
+### lightSpeed()   
+Return the light speed
+### altaz2radec(az,alt,t)    
+Compute the (RA,DEC) coordinates from an (azimuth, elevation) at a specific time.
+
+- **az** : _float_ azimuth in degrees (North = 0, increasing eastward)
+- **alt** : _float_ altitude (elevation) in degrees
+- **t** : _str_ or _Time_ time at which to compute the corresponding RA Dec 
+
+returns
+- **ra** : _float_ Right Ascension in radians
+- **dec** : _float_ Declination in radians
 
 ***
-**utils/makeant.py**   # To produce the ANTENNA table in the Measurement Set data format.
+##Utils/makeant.py**   # To produce the ANTENNA table in the Measurement Set data format.
 depends on:  locationsSB2.dat   which contains antenna position of radiotelescope in ETRS X,Y,Z coordinates
 requires:  Pyrap
 
 
 ***
-**utils/ms.py**
+##utils/ms.py
 
-### antTable(msname,miniarrays)    Create an ANTENNA table for a Measurement Set
-- **msname** : str Name of the Measurement Set
-- **miniarrays** : np.ndarray Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
+### antTable(msname,miniarrays)
+Create an ANTENNA table for a Measurement Set
+
+- **msname** : _str_ Name of the Measurement Set
+- **miniarrays** : _np.ndarray_ Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
 
 ### emptyMS(msname, start, dt, bwidth, xstsbbands)     
 Create an empty *Measurement Set* designed for NenuFAR XST observations. This function calls an external program `makems` which is a LOFAR soft.
 
-- **msname** : str  Name of the Measurement Set
-- **start** : (str, Time)  Beginning of the observation. XST cross-correlations are computed at the local zenith. It helps initializing the tracked RA / Dec.
+- **msname** : _str_  Name of the Measurement Set
+- **start** : _(str, Time)_  Beginning of the observation. XST cross-correlations are computed at the local zenith. It helps initializing the tracked RA / Dec.
 - **dt** : _float_ Time step of the XST observation, in seconds
 - **bwidth** : _float_ Spectral bandwidth in Hz
 - **sbpertime** : _int_ Number of sub-bands per unit of time
@@ -80,75 +93,55 @@ Re-compute the UVW table of the Measurement Set. `emptyMS()` automatically creat
 ### rephaseData(msname, xsttime, ra_center, dec_center):
 XST Cross-Correlations are phased at the local zenith. UVW are supposed to also be computed at the local zenith (`zenithUVW()`).bIn order to produce a tracking observation, this function recompute UVWband re-phase the visibilities towards a new phase center (`ra_center`, `dec_center`)
 
-- **msname** : str Name of the Measurement Set
-- **xsttime** : np.ndarray Time array from a XST file (in JD)
-- **ra_center** : float Right-Ascension of the tracked target (in radians)
-- **dec_center** : float Declination of the tracked target (in radians)
+- **msname** : _str_ Name of the Measurement Set
+- **xsttime** : _np.ndarray_ Time array from a XST file (in JD)
+- **ra_center** : _float_ Right-Ascension of the tracked target (in radians)
+- **dec_center** : _float_ Declination of the tracked target (in radians)
 
 ### addPointing(msname, ra_center, dec_center):
 Add pointing informations to the MS
 
-- **msname** : str Name of the Measurement Set
-- **ra_center** : floatnRight-Ascension of the tracked target (in radians)
-- **dec_center** : float Declination of the tracked target (in radians)
+- **msname** : _str_ Name of the Measurement Set
+- **ra_center** : _float_ Right-Ascension of the tracked target (in radians)
+- **dec_center** : _float_ Declination of the tracked target (in radians)
 
-* cleanDir(msname):
+### cleanDir(msname):
 Remove unused sub-items created during the MS construction process
 
-Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
+- **msname** : _str_ Name of the Measurement Set
 
-* splitMS(msname, remove=False):
+### splitMS(msname, remove=False):
 Split the MS by sub-bands, as LOFAR
 
-Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **remove** : bool, optional
-            Remove the Measurement Set once it has correctly been split (default = False)
+- **msname** : _str_ Name of the Measurement Set
+- **remove** : _bool, optional_ Remove the Measurement Set once it has correctly been split (default = False)
 
-* updateHist(msname, message):
+### updateHist(msname, message):
 Keep track of the modifications. Store everything into the HISTORY table of the Measurment set
 
-Parameters
-        ----------
-        - **msname** : str
-            Name of the Measurement Set
-        - **message** : str
-            Message to be kept in HISTORY
+- **msname** : _str_ Name of the Measurement Set
+- **message** : _str_ Message to be kept in HISTORY
 
-* rotMatrix(ra, dec):
+### rotMatrix(ra, dec):
 Compute a 3D rotation matrix
         
-Parameters
-        ----------
-        - **ra** : float
-            Right Ascension (in radians)
-        - **dec** : float
-            Declination (in radians)
+- **ra** : _float_ Right Ascension (in radians)
+- **dec** : _float_ Declination (in radians)
 Returns
-        -------
-        - **rot** : np.ndarray
-            Rotation matrix
-        - **w** : np.ndarray
-            W vector
+- **rot** : _np.ndarray_ Rotation matrix
+- **w** : _np.ndarray_ W vector
 
-* isMS(msname):
+### isMS(msname):
 Check that the MS exists
 
-* checkAnt(miniarrays):
+### checkAnt(miniarrays):
 Check that all required Mini-Arrays are in the location file
         
-Parameters
-        ----------
-        - **miniarrays** : np.ndarray
-            Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
+- **miniarrays** : _np.ndarray_ Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
 
-* checkSum(msname):
+### checkSum(msname):
 Check that the sum of all auto-correlations imag( XY ) + imag( YX ) is 0. This method is completely independent from the way data are stored in the MS.
 
 ***
-utils/progressbar.py  Display an eye-candy progress bar during the conversion.
+## utils/progressbar.py
+Display an eye-candy progress bar during the conversion.
