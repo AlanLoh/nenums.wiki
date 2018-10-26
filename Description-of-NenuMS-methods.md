@@ -1,7 +1,7 @@
 Here is a list of the main methods used in the package:
 
 ***
-##XST.py (XST Class)
+###XST.py (XST Class)
 ### _isXST()
 Checks that self.xstfile is a proper XST observation
 
