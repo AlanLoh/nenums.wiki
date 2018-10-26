@@ -27,7 +27,7 @@ Here is a list of the main methods used in the package:
       - [isMS](#ismsmsname)
       - [checkAnt](#checkantminiarrays)
       - [checkSum](#checksummsname)
-  * [Progress Bar](#progressbar)
+  * [Progress Bar](#progress-bar)
 
 ***
 ## XST Class
