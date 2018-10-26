@@ -1,7 +1,8 @@
 Here is a list of the main methods used in the package:
 
 ***
-###XST.py (XST Class)
+## XST Class
+File: XST.py
 ### _isXST()
 Checks that self.xstfile is a proper XST observation
 
@@ -9,12 +10,14 @@ Checks that self.xstfile is a proper XST observation
 Read XST fits file and fill the class attributes (headers, list of mini-arrays, frequencies, times and data)
 
 ***
-##MS.py (MS Class)
+## MS Class
+File: MS.py
 ### createMS()
 Performs the creation and filling of a Measurement Set.
 
 ***
-##utils/astro.py    
+## Astrometry utility functions
+File: utils/astro.py    
 utility functions for astrometry and positionning.
 ### nancay()   
 Create the astropy coordinates object corresponding to the Nançay station.
@@ -34,15 +37,17 @@ returns
 - **dec** : _float_ Declination in radians
 
 ***
-##Utils/makeant.py
-To produce the ANTENNA table in the Measurement Set data format.
+## ANTENNA Table creation
+File: Utils/makeant.py
+Program used to produce the ANTENNA table in the Measurement Set data format.
 depends on:  locationsSB2.dat   which contains antenna position of radiotelescope in ETRS X,Y,Z coordinates
 requires:  Pyrap
 
 
 ***
-##utils/ms.py
-Contains all requires methods to process a MS.
+# MS table creation and management
+File: utils/ms.py
+Contains all required methods to process a MS.
 
 ### antTable(msname,miniarrays)
 Create an ANTENNA table for a Measurement Set
