@@ -9,7 +9,7 @@ Here is a list of the main methods used in the package:
       - [lightSpeed()](#lightspeed--)
       - [altaz2radec(az,alt,t)](#altaz2radec-az-alt-t-)
   * [ANTENNA Table creation](#antenna-table-creation)
-- [MS table creation and management](#ms-table-creation-and-management)
+      - [MS table creation and management](#ms-table-creation-and-management)
       - [antTable(msname,miniarrays)](#anttable-msname-miniarrays-)
       - [emptyMS(msname, start, dt, bwidth, xstsbbands)](#emptyms-msname--start--dt--bwidth--xstsbbands-)
       - [addInfos(msname, xstheader)](#addinfos-msname--xstheader-)
