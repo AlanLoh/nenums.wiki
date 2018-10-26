@@ -6,7 +6,7 @@ Here is a list of the main methods used in the package:
       - [createMS()](#createms--)
   * [Astrometry utility functions](#astrometry-utility-functions)
       - [nancay()](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#nancay)
-      - [lightSpeed()](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#lightspeed--)
+      - [lightSpeed()](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#lightspeed)
       - [altaz2radec(az,alt,t)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#altaz2radec-az-alt-t-)
   * [ANTENNA Table creation](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#antenna-table-creation)
       - [MS table creation and management](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#ms-table-creation-and-management)
