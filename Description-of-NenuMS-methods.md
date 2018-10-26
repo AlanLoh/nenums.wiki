@@ -47,10 +47,11 @@ Parameters
 **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
 * addInfos(msname, xstheader)
+----------
 Add observation standard information to the Measurement Set. These infos are retrieved from the XST header.
 
 Parameters
-----------
+
 - **msname** : _str_ Name of the Measurement Set
 - **xstheader** : _fits.header_ XST file header (ext: 0)
 
