@@ -11,7 +11,7 @@ Here is a list of the main methods used in the package:
   * [ANTENNA Table creation](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#antenna-table-creation)
       - [MS table creation and management](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#ms-table-creation-and-management)
       - [antTable(msname,miniarrays)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#anttablemsnameminiarrays)
-      - [emptyMS(msname, start, dt, bwidth, xstsbbands)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#emptymsmsnamestartdtbwidthxstsbbands)
+      - [emptyMS(msname, start, dt, bwidth, xstsbbands)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#emptyms-ms-name-start-dt-bwidth-xstsbbands-)
       - [addInfos(msname, xstheader)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addinfos-msname--xstheader-)
       - [addFreq(msname, xstsbbands)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addfreq-msname--xstsbbands-)
       - [addTime(msname, xsttime)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addtime-msname--xsttime--)
