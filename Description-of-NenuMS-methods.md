@@ -3,10 +3,10 @@ Here is a list of the main methods used in the package:
 ***
 ## XST Class
 File: XST.py
-### _isXST()
+#### _isXST()
 Checks that self.xstfile is a proper XST observation
 
-### _readXST()
+#### _readXST()
 Read XST fits file and fill the class attributes (headers, list of mini-arrays, frequencies, times and data)
 
 ***
