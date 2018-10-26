@@ -9,7 +9,7 @@ Here is a list of the main methods used in the package:
       - [lightSpeed](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#lightspeed)
       - [altaz2radec](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#altaz2radecazaltt)
   * [ANTENNA Table creation](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#antenna-table-creation)
-      - [MS table creation and management](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#ms-table-creation-and-management)
+  * [MS table creation and management](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#ms-table-creation-and-management)
       - [antTable](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#anttablemsnameminiarrays)
       - [emptyMS](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#emptymsmsname-start-dt-bwidth-xstsbbands)
       - [addInfos](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addinfosmsname-xstheader)
