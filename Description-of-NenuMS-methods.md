@@ -5,28 +5,28 @@ Here is a list of the main methods used in the package:
   * [MS Class](#ms-class)
       - [createMS()](#createms--)
   * [Astrometry utility functions](#astrometry-utility-functions)
-      - [nancay()](#nancay--)
-      - [lightSpeed()](#lightspeed--)
-      - [altaz2radec(az,alt,t)](#altaz2radec-az-alt-t-)
-  * [ANTENNA Table creation](#antenna-table-creation)
-      - [MS table creation and management](#ms-table-creation-and-management)
-      - [antTable(msname,miniarrays)](#anttable-msname-miniarrays-)
-      - [emptyMS(msname, start, dt, bwidth, xstsbbands)](#emptyms-msname--start--dt--bwidth--xstsbbands-)
-      - [addInfos(msname, xstheader)](#addinfos-msname--xstheader-)
-      - [addFreq(msname, xstsbbands)](#addfreq-msname--xstsbbands-)
-      - [addTime(msname, xsttime):](#addtime-msname--xsttime--)
-      - [addDescId(msname, xstsbbands):](#adddescid-msname--xstsbbands--)
-      - [addData(msname, builtma, xstdata):](#adddata-msname--builtma--xstdata--)
-      - [zenithUVW(msname):](#zenithuvw-msname--)
+      - [nancay()](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#nancay)
+      - [lightSpeed()](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#lightspeed--)
+      - [altaz2radec(az,alt,t)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#altaz2radec-az-alt-t-)
+  * [ANTENNA Table creation](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#antenna-table-creation)
+      - [MS table creation and management](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#ms-table-creation-and-management)
+      - [antTable(msname,miniarrays)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#anttable-msname-miniarrays-)
+      - [emptyMS(msname, start, dt, bwidth, xstsbbands)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#emptyms-msname--start--dt--bwidth--xstsbbands-)
+      - [addInfos(msname, xstheader)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addinfos-msname--xstheader-)
+      - [addFreq(msname, xstsbbands)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addfreq-msname--xstsbbands-)
+      - [addTime(msname, xsttime)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#addtime-msname--xsttime--)
+      - [addDescId(msname, xstsbbands)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#adddescid-msname--xstsbbands--)
+      - [addData(msname, builtma, xstdata)](https://github.com/AlanLoh/nenums/wiki/Description-of-NenuMS-methods#adddata-msname--builtma--xstdata--)
+      - [zenithUVW(msname)](#zenithuvw-msname--)
       - [rephaseData(msname, xsttime, ra_center, dec_center):](#rephasedata-msname--xsttime--ra-center--dec-center--)
       - [addPointing(msname, ra_center, dec_center):](#addpointing-msname--ra-center--dec-center--)
-      - [cleanDir(msname):](#cleandir-msname--)
-      - [splitMS(msname, remove=False):](#splitms-msname--remove-false--)
-      - [updateHist(msname, message):](#updatehist-msname--message--)
-      - [rotMatrix(ra, dec):](#rotmatrix-ra--dec--)
-      - [isMS(msname):](#isms-msname--)
-      - [checkAnt(miniarrays):](#checkant-miniarrays--)
-      - [checkSum(msname):](#checksum-msname--)
+      - [cleanDir(msname)](#cleandir-msname--)
+      - [splitMS(msname, remove=False)](#splitms-msname--remove-false--)
+      - [updateHist(msname, message)](#updatehist-msname--message--)
+      - [rotMatrix(ra, dec)](#rotmatrix-ra--dec--)
+      - [isMS(msname)](#isms-msname--)
+      - [checkAnt(miniarrays)](#checkant-miniarrays--)
+      - [checkSum(msname)](#checksum-msname--)
   * [utils/progressbar.py](#utils-progressbarpy)
 
 ***
@@ -105,31 +105,31 @@ Fill the frequency / spectral windows columns of the MS
 - **msname** : _str_ Name of the Measurement Set
 - **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
-#### addTime(msname, xsttime): 
+#### addTime(msname, xsttime)
 Fill the TIME column of the MS based on XST times (in Julian Days)
 
 - **msname** : _str_ Name of the Measurement Set
 - **xsttime** : _np.ndarray_ Time array from a XST file (in JD)
 
-#### addDescId(msname, xstsbbands):
+#### addDescId(msname, xstsbbands)
 Fill the Data Description ID column of the MS based on XST subbands info 
 
 - **msname** : _str_ Name of the Measurement Set
 - **xstsbbands** : _np.ndarray_ Sub-bands of a XST file (ext: 7, key: 'xstsubband')
 
-#### addData(msname, builtma, xstdata):
+#### addData(msname, builtma, xstdata)
 Fill the DATA column of the MS based on XST cross-correlations
 
 - **msname** : _str_ Name of the Measurement Set
 - **builtma** : _np.ndarray_ Mini-Arrays on the field, from the XST file (ext: 1, key: 'noMR')
 - **xstdata** : _np.ndarray_ Cross-correlations from the XST file (ext: 7, key: 'data')
 
-#### zenithUVW(msname):
+#### zenithUVW(msname)
 Re-compute the UVW table of the Measurement Set. `emptyMS()` automatically creates a UVW table as if initial RA Dec (zenith at start) was tracked. However, XST are cross-correlations fixed at the local zenith. Therefore, the correct UVW table must be copied from the first time step.
 
 - **msname** : _str_ Name of the Measurement Set
 
-#### rephaseData(msname, xsttime, ra_center, dec_center):
+#### rephaseData(msname, xsttime, ra_center, dec_center)
 XST Cross-Correlations are phased at the local zenith. UVW are supposed to also be computed at the local zenith (`zenithUVW()`).bIn order to produce a tracking observation, this function recompute UVWband re-phase the visibilities towards a new phase center (`ra_center`, `dec_center`)
 
 - **msname** : _str_ Name of the Measurement Set
@@ -144,24 +144,24 @@ Add pointing informations to the MS
 - **ra_center** : _float_ Right-Ascension of the tracked target (in radians)
 - **dec_center** : _float_ Declination of the tracked target (in radians)
 
-#### cleanDir(msname):
+#### cleanDir(msname)
 Remove unused sub-items created during the MS construction process
 
 - **msname** : _str_ Name of the Measurement Set
 
-#### splitMS(msname, remove=False):
+#### splitMS(msname, remove=False)
 Split the MS by sub-bands, as LOFAR
 
 - **msname** : _str_ Name of the Measurement Set
 - **remove** : _bool, optional_ Remove the Measurement Set once it has correctly been split (default = False)
 
-#### updateHist(msname, message):
+#### updateHist(msname, message)
 Keep track of the modifications. Store everything into the HISTORY table of the Measurment set
 
 - **msname** : _str_ Name of the Measurement Set
 - **message** : _str_ Message to be kept in HISTORY
 
-#### rotMatrix(ra, dec):
+#### rotMatrix(ra, dec)
 Compute a 3D rotation matrix
         
 - **ra** : _float_ Right Ascension (in radians)
@@ -170,15 +170,15 @@ Returns
 - **rot** : _np.ndarray_ Rotation matrix
 - **w** : _np.ndarray_ W vector
 
-#### isMS(msname):
+#### isMS(msname)
 Check that the MS exists
 
-#### checkAnt(miniarrays):
+#### checkAnt(miniarrays)
 Check that all required Mini-Arrays are in the location file
         
 - **miniarrays** : _np.ndarray_ Mini-Arrays from a XST file (ext: 1, key: 'noMROn')
 
-#### checkSum(msname):
+#### checkSum(msname)
 Check that the sum of all auto-correlations imag( XY ) + imag( YX ) is 0. This method is completely independent from the way data are stored in the MS.
 
 ***
