@@ -5,7 +5,7 @@ The package consists of:
 - A set of utility methods to perform individual operations on the MS (e.g. splitting, rephasing, ...)
 - A set of instrument description files that are specific to NenuFAR (Antenna positions, beam shapes, ...)
 
-The package requires external dependencies associated with the NRAO Measurement Set data format (Python-casacore, makems, casacore).
+The package requires external dependencies associated with the NRAO Measurement Set data format (see dependencies, Python-casacore, makems, casacore).
 
 The steps of the conversion is as followed:
 
