@@ -25,6 +25,7 @@ Here is a list of the main methods used in the package:
       - [updateHist](#updatehistmsname-message)
       - [rotMatrix](#rotmatrixra-dec)
       - [isMS](#ismsmsname)
+      - [addCorrected](#addCorrectedmsname)
       - [checkAnt](#checkantminiarrays)
       - [checkSum](#checksummsname)
   * [Progress Bar](#progress-bar)
@@ -175,6 +176,9 @@ Returns
 
 #### isMS(msname)
 Check that the MS exists
+
+#### addCorrected(msname)
+Add Imaging columns to the MS (Not done by default because this increase the size of the MS, which is not wanted for data storage purpose)
 
 #### checkAnt(miniarrays)
 Check that all required Mini-Arrays are in the location file
