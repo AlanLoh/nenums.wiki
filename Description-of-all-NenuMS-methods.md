@@ -133,7 +133,7 @@ Re-compute the UVW table of the Measurement Set. `emptyMS()` automatically creat
 - **msname** : _str_ Name of the Measurement Set
 
 #### rephaseData(msname, xsttime, ra_center, dec_center)
-XST Cross-Correlations are phased at the local zenith. UVW are supposed to also be computed at the local zenith (`zenithUVW()`).bIn order to produce a tracking observation, this function recompute UVWband re-phase the visibilities towards a new phase center (`ra_center`, `dec_center`)
+XST Cross-Correlations are phased at the local zenith. UVW are supposed to also be computed at the local zenith (`zenithUVW()`). In order to produce a tracking observation, this function recompute UVWband re-phase the visibilities towards a new phase center (`ra_center`, `dec_center`)
 
 - **msname** : _str_ Name of the Measurement Set
 - **xsttime** : _np.ndarray_ Time array from a XST file (in JD)
